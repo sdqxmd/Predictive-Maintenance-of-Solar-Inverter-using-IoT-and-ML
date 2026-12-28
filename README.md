@@ -20,9 +20,6 @@
 </p>
 
 <p align="center">
-  <a href="https://sdqxmd.github.io/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/">
-    <img src="https://img.shields.io/badge/Open_Live_Dashboard-F97316?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open the live Solar Inverter Health Monitor dashboard" />
-  </a>
   <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Simulations%20and%20ML%20models">
     <img src="https://img.shields.io/badge/Simulation_%26_ML_Folder-1D4ED8?style=for-the-badge&logo=github&logoColor=white" alt="Browse the simulation and ML models folder" />
   </a>
@@ -32,6 +29,8 @@
 </p>
 
 <p align="center">
+  <a href="#live-dashboard"><b>Live Dashboard</b></a>
+  &nbsp;•&nbsp;
   <a href="#overview">Overview</a>
   &nbsp;•&nbsp;
   <a href="#simulation">Simulation</a>
@@ -45,6 +44,33 @@
   <a href="#hardware-iot">Hardware &amp; IoT</a>
   &nbsp;•&nbsp;
   <a href="#roadmap">Roadmap</a>
+</p>
+
+---
+
+<!-- LIVE DASHBOARD -->
+<a name="live-dashboard"></a>
+<h2 align="center">🖥️ Try the Live Dashboard</h2>
+
+<p align="center">
+  <b>Solar Inverter Health Monitor</b> runs in your browser, with nothing to install.
+</p>
+
+<p align="center">
+  <a href="https://sdqxmd.github.io/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/">
+    <img src="./Project%20Images/Live%20Dashboard.png" width="90%" alt="Solar Inverter Health Monitor dashboard with ageing controls, health state, and DC-link and grid waveforms" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://sdqxmd.github.io/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/">
+    <img src="https://img.shields.io/badge/▶_OPEN_LIVE_DASHBOARD-F97316?style=for-the-badge" height="42" alt="Open the live dashboard" />
+  </a>
+</p>
+
+<p align="center">
+  Age the capacitor and IGBTs, explore the inverter dataset, and compare maintenance costs.<br />
+  <sub>Interactive demonstration based on simulation formulas. It is not connected to a physical inverter.</sub>
 </p>
 
 ---
@@ -348,7 +374,7 @@ jupyter notebook solar_inverter_pdm.ipynb
 The dataset is already included, so the notebook runs without MATLAB.
 To use newly generated data, copy `dataset.csv` from `matlab` to `python`.
 
-**Dashboard**: open the [live Solar Inverter Health Monitor](https://sdqxmd.github.io/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/) and select **Upload dataset.csv**.
+**Dashboard**: open the [live Solar Inverter Health Monitor](#live-dashboard) and select **Upload dataset.csv**.
 It shows six demo inverters until a dataset is loaded. To use it from your computer, download and open `dashboard/index.html`.
 
 <p align="center">
@@ -849,29 +875,34 @@ flowchart TD
 
 ---
 
-<!-- AUTHOR -->
-<h2 align="center">👨‍💻 Mohammad Sadique</h2>
+<!-- AUTHORS -->
+<a name="authors"></a>
+<h2 align="center">👨‍💻 Project Team</h2>
 
 <p align="center">
-  Electrical Engineering · Jamia Millia Islamia, New Delhi
+  This project was developed jointly by <b>Mohammad Sadique</b> and <b>Salman Abidi</b>.
 </p>
 
-<p align="center">
-  Exploring the connection between
-  <b>power electronics, simulation, machine learning, and embedded systems</b>.
-</p>
-
-<p align="center">
-  <a href="https://github.com/sdqxmd">
-    <img src="https://img.shields.io/badge/GitHub-161B22?style=for-the-badge&logo=github&logoColor=38BDF8" alt="Mohammad Sadique on GitHub" />
-  </a>
-  <a href="https://www.linkedin.com/in/mdsdq/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="Mohammad Sadique on LinkedIn" />
-  </a>
-  <a href="mailto:mohdsadique6970942@gmail.com">
-    <img src="https://img.shields.io/badge/Email-1D4ED8?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Mohammad Sadique" />
-  </a>
-</p>
+<table align="center">
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <h3>Mohammad Sadique</h3>
+      <p>Electrical Engineering · Jamia Millia Islamia, New Delhi</p>
+      <p>
+        <a href="https://github.com/sdqxmd"><img src="https://img.shields.io/badge/GitHub-161B22?style=for-the-badge&logo=github&logoColor=38BDF8" alt="Mohammad Sadique on GitHub" /></a>
+        <a href="https://www.linkedin.com/in/mdsdq/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="Mohammad Sadique on LinkedIn" /></a>
+        <a href="mailto:mohdsadique6970942@gmail.com"><img src="https://img.shields.io/badge/Email-1D4ED8?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Mohammad Sadique" /></a>
+      </p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <h3>Salman Abidi</h3>
+      <p>Project partner</p>
+      <p>
+        <a href="https://github.com/abdisalman110"><img src="https://img.shields.io/badge/GitHub-161B22?style=for-the-badge&logo=github&logoColor=F97316" alt="Salman Abidi on GitHub" /></a>
+      </p>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -880,18 +911,16 @@ flowchart TD
 <h2 align="center">📜 Copyright &amp; Use</h2>
 
 <p align="center">
-  <b>Copyright © 2026 Mohammad Sadique. All rights reserved.</b>
+  <b>Copyright © 2026 Mohammad Sadique and Salman Abidi. All rights reserved.</b>
 </p>
 
 <p align="center">
   This covers the original simulation model, code, dataset, and documentation in this repository.<br />
-  Please ask for permission before reusing them, and credit the author when referring to this work.
+  Please ask for permission before reusing them, and credit both authors when referring to this work.
 </p>
 
 <p align="center">
   <sub>
-    The interactive dashboard was made jointly with
-    <a href="https://github.com/abdisalman110">@abdisalman110</a>, who shares the rights to it.<br />
     MATLAB, Simulink, Python libraries, and other third-party tools
     belong to their respective owners.
   </sub>
