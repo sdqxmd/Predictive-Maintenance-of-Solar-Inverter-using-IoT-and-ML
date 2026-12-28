@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solar Inverter Predictive Maintenance — Interactive Showcase</title>
+  <title>Solar Inverter Health Monitor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,36 +13,36 @@
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .tab-btn.active {
-      background-color: #0f172a;
+      background-color: #1d4ed8;
       color: #ffffff;
-      border-color: #0f172a;
+      border-color: #1d4ed8;
     }
     input[type="range"] {
-      accent-color: #0284c7;
+      accent-color: #f97316;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-blue-50 text-slate-900 min-h-screen flex flex-col">
 
   <!-- Top Header -->
-  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+  <header class="bg-gradient-to-r from-slate-950 via-blue-800 to-orange-600 text-white border-b-2 border-orange-500 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+        <div class="w-9 h-9 rounded-lg bg-orange-500/25 border border-orange-300/60 flex items-center justify-center text-orange-200">
           <i data-lucide="sun" class="w-5 h-5"></i>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Solar Inverter Predictive Maintenance</h1>
-          <p class="text-xs text-slate-400">200 W Grid-Tied PV Inverter · Simulink + Two-Time-Scale Ageing + AI Prognostics</p>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Solar Inverter Health Monitor</h1>
+          <p class="text-xs text-blue-100">Predictive maintenance for a 200 W grid-tied inverter · Simulink + Machine Learning</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <span id="dataStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30">
+        <span id="dataStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-950/60 text-orange-100 border border-orange-300/50">
           <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          Demo Preview (6 Units)
+          Demo Data (6 Units)
         </span>
-        <label for="csvFileInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-white transition">
+        <label for="csvFileInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-orange-50 text-blue-800 transition">
           <i data-lucide="upload" class="w-3.5 h-3.5"></i>
           Upload dataset.csv
         </label>
@@ -122,7 +122,7 @@
             <div>
               <div class="flex justify-between text-xs font-medium mb-1">
                 <label for="sliderG" class="text-slate-700">Solar Irradiance (G)</label>
-                <span id="valG" class="font-bold text-sky-700">1000 W/m²</span>
+                <span id="valG" class="font-bold text-blue-700">1000 W/m²</span>
               </div>
               <input id="sliderG" type="range" min="400" max="1000" step="10" value="1000" class="w-full" />
             </div>
@@ -130,7 +130,7 @@
             <div>
               <div class="flex justify-between text-xs font-medium mb-1">
                 <label for="sliderTamb" class="text-slate-700">Ambient Temperature (T<sub>amb</sub>)</label>
-                <span id="valTamb" class="font-bold text-sky-700">25 °C</span>
+                <span id="valTamb" class="font-bold text-blue-700">25 °C</span>
               </div>
               <input id="sliderTamb" type="range" min="15" max="45" step="1" value="25" class="w-full" />
             </div>
@@ -180,7 +180,7 @@
             <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
               <p class="text-[11px] font-medium text-slate-500">100 Hz Est. ESR</p>
               <p id="kpiEsr" class="text-xl font-bold text-slate-900 mt-0.5">45.0 mΩ</p>
-              <p id="kpiCap" class="text-[11px] text-sky-600 font-medium">C<sub>est</sub>: 6.80 mF</p>
+              <p id="kpiCap" class="text-[11px] text-blue-600 font-medium">C<sub>est</sub>: 6.80 mF</p>
             </div>
             <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
               <p class="text-[11px] font-medium text-slate-500">DC-Link Ripple (pk-pk)</p>
@@ -276,7 +276,7 @@
     <section id="tab-maintenance" class="hidden space-y-6">
       <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 flex items-center gap-2">
         <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
-        <span><strong>ASSUMED Cost Parameters:</strong> Adjust the sliders below to test how planned vs. unplanned maintenance costs and the RUL alert threshold change fleet economics across all loaded inverter units.</span>
+        <span><strong>ASSUMED Cost Parameters:</strong> Adjust the sliders below to test how planned vs. unplanned maintenance costs and the RUL alert threshold change fleet economics across all loaded inverter units. <strong>Ideal case:</strong> this lab assumes the remaining life is known exactly. With the trained LSTM's real predictions on six test units, fixed-interval replacement was cheaper (₹838 against ₹1,136 per 10,000 h).</span>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -302,13 +302,13 @@
           <div>
             <div class="flex justify-between text-xs font-medium mb-1">
               <label for="sliderRulThresh">PdM Alert Threshold (RUL ≤)</label>
-              <span id="valRulThresh" class="font-bold text-sky-700">2,500 h</span>
+              <span id="valRulThresh" class="font-bold text-blue-700">2,500 h</span>
             </div>
             <input id="sliderRulThresh" type="range" min="500" max="6000" step="250" value="2500" class="w-full" />
           </div>
 
           <div id="costSavingsBox" class="rounded-lg bg-emerald-50 border border-emerald-200 p-3.5">
-            <p class="text-xs font-semibold text-emerald-800">Estimated Savings with PdM</p>
+            <p class="text-xs font-semibold text-emerald-800">Best-Case Savings with PdM</p>
             <p id="valSavingsPct" class="text-2xl font-bold text-emerald-700 mt-0.5">—</p>
             <p id="valSavingsSub" class="text-[11px] text-emerald-700 mt-0.5">Compared to Run-to-Failure per 10,000 h</p>
           </div>
@@ -341,8 +341,8 @@
       <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
         <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-4">Four-Layer Predictive Maintenance Architecture</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="rounded-xl p-4 bg-sky-50 border border-sky-200">
-            <div class="text-xs font-bold text-sky-700 uppercase mb-1">1. Physical Model (Fast)</div>
+          <div class="rounded-xl p-4 bg-blue-50 border border-blue-200">
+            <div class="text-xs font-bold text-blue-700 uppercase mb-1">1. Physical Model (Fast)</div>
             <p class="text-xs text-slate-700 leading-relaxed">Simulink 200 W PV Array → Boost (20 kHz, P&amp;O MPPT) → 48 V DC-Link (6.8 mF + ESR) → Full-Bridge Inverter (10 kHz Unipolar SPWM) → LC Filter → 24 V<sub>rms</sub> 50 Hz Grid + Foster RC thermal networks.</p>
           </div>
           <div class="rounded-xl p-4 bg-amber-50 border border-amber-200">
@@ -379,7 +379,7 @@
           <h3 class="text-xs font-bold uppercase tracking-wide text-slate-700">Honest Project Scope &amp; Limitations</h3>
           <ul class="text-xs text-slate-600 space-y-2 list-disc pl-4 leading-relaxed">
             <li><strong>Simulation-Only Study:</strong> All waveforms and degradation trajectories come from our MATLAB/Simulink physical model; no real outdoor field inverter data was collected.</li>
-            <li><strong>Illustrative, Time-Accelerated Constants:</strong> Arrhenius L<sub>0</sub> and Coffin-Manson A constants are scaled so units reach EOL cleanly within ~40 snapshots.</li>
+            <li><strong>Illustrative, Time-Accelerated Constants:</strong> Arrhenius L<sub>0</sub> and Coffin-Manson A constants are scaled to shorten the simulated life. In the dataset, 20 of the 40 units stop at 55 snapshots before capacitor EOL, so their remaining life is understated.</li>
             <li><strong>Two Fault Mechanisms Only:</strong> Models DC-link capacitor wear-out (main RUL target) and IGBT bond-wire/solder fatigue (assumed equal across all 4 H-bridge IGBTs); excludes short/open-circuit or grid faults.</li>
             <li><strong>Zero Reused Paper Metrics:</strong> Follows the four-layer architecture of Karim (TechRxiv, Oct 2025) without reusing any of its unverified accuracy figures.</li>
           </ul>
@@ -388,8 +388,14 @@
     </section>
   </main>
 
-  <footer class="border-t border-slate-200 bg-white py-3 px-4 text-center text-xs text-slate-400">
-    7th-Semester Electrical Engineering Minor Project · Predictive Maintenance of Solar Inverters · 100% Client-Side Interactive Showcase
+  <footer class="border-t-2 border-orange-500 bg-slate-950 py-4 px-4 text-center text-xs text-slate-300 space-y-1">
+    <p>Dashboard made by
+      <a class="font-semibold text-orange-300 hover:underline" href="https://github.com/sdqxmd">Mohammad Sadique</a> and
+      <a class="font-semibold text-orange-300 hover:underline" href="https://github.com/abdisalman110">@abdisalman110</a>
+    </p>
+    <p>Predictive Maintenance of Solar Inverter using IoT and ML ·
+      <a class="text-blue-300 hover:underline" href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML">View the project on GitHub</a>
+    </p>
   </footer>
 
   <script>
@@ -608,7 +614,7 @@
 
       // 100 Hz ripple trace (scale: +/- 3.0 V spans full height)
       const ampPx = ((simTelemetry.VripPp || 2.0) / 2) * (h / 6.2);
-      ctx.strokeStyle = "#38bdf8";
+      ctx.strokeStyle = "#60a5fa";
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       for (let x = 0; x <= w; x += 2) {
@@ -728,7 +734,7 @@
           labels,
           datasets: [
             { label: "ESR_est (mΩ)", data: sub.map(r => +(r.ESR_est * 1e3).toFixed(2)), borderColor: "#ef4444", backgroundColor: "rgba(239,68,68,0.1)", yAxisID: "y", tension: 0.25 },
-            { label: "C_est (mF)", data: sub.map(r => +(r.C_est * 1e3).toFixed(3)), borderColor: "#0284c7", backgroundColor: "rgba(2,132,199,0.1)", yAxisID: "y1", tension: 0.25 }
+            { label: "C_est (mF)", data: sub.map(r => +(r.C_est * 1e3).toFixed(3)), borderColor: "#1d4ed8", backgroundColor: "rgba(29,78,216,0.1)", yAxisID: "y1", tension: 0.25 }
           ]
         },
         options: {
@@ -752,7 +758,7 @@
         data: {
           labels,
           datasets: [
-            { label: "True Cap RUL (h)", data: sub.map(r => Math.round(r.RUL_cap_hours)), borderColor: "#0f172a", yAxisID: "y", tension: 0.1 },
+            { label: "True Cap RUL (h)", data: sub.map(r => Math.round(r.RUL_cap_hours)), borderColor: "#f97316", yAxisID: "y", tension: 0.1 },
             { label: "Health Index (0→1)", data: hiSeries, borderColor: "#10b981", borderDash: [5, 3], yAxisID: "y1", tension: 0.25 }
           ]
         },
@@ -993,7 +999,7 @@
           isRealCsv = true;
           const nUnits = new Set(parsed.map(r => r.unit_id)).size;
           const badge = document.getElementById("dataStatusBadge");
-          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30";
+          badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-950/60 text-emerald-200 border border-emerald-400/50";
           badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span>MATLAB CSV (${nUnits} Units, ${parsed.length} Rows)`;
           document.getElementById("explorerSubtitle").textContent = `Loaded your MATLAB dataset.csv (${nUnits} run-to-failure units, ${parsed.length} snapshots).`;
           refreshFleetExplorer();
