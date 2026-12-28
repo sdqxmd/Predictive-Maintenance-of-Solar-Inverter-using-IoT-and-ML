@@ -20,10 +20,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Simulations%20and%20ML%20models">
+  <a href="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models">
     <img src="https://img.shields.io/badge/Simulation_%26_ML_Folder-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Browse the simulation and ML models folder" />
   </a>
-  <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Project%20Images">
+  <a href="./1_Final_Project_GitHub_Repo/Project%20Images">
     <img src="https://img.shields.io/badge/Project_Images-161B22?style=for-the-badge&logo=github&logoColor=FACC15" alt="Browse project images" />
   </a>
 </p>
@@ -130,15 +130,15 @@
 <h2 align="center">⚡ Inside the MATLAB/Simulink Model</h2>
 
 <p align="center">
-  <a href="./Project%20Images/Final%20Simulation%20Model.png">
-    <img src="./Project%20Images/Final%20Simulation%20Model.png" width="100%" alt="Final Simulink model: PV array, boost converter, DC-link capacitor, IGBT full bridge, LC filter and AC grid, with control and thermal subsystems" />
+  <a href="./1_Final_Project_GitHub_Repo/Project%20Images/Final%20Simulation%20Model.png">
+    <img src="./1_Final_Project_GitHub_Repo/Project%20Images/Final%20Simulation%20Model.png" width="100%" alt="Final Simulink model: PV array, boost converter, DC-link capacitor, IGBT full bridge, LC filter and AC grid, with control and thermal subsystems" />
   </a>
 </p>
 
 <p align="center">
   <sub>
     Final simulation model · Click the image to inspect the full diagram ·
-    <a href="./Project%20Images/Simulation%20Model%20Image.jpg">View the initial model</a>
+    <a href="./1_Final_Project_GitHub_Repo/Project%20Images/Simulation%20Model%20Image.jpg">View the initial model</a>
   </sub>
 </p>
 
@@ -226,8 +226,8 @@
 </table>
 
 <p align="center">
-  <a href="./Project%20Images/Healthy%20Model%20Verification.png">
-    <img src="./Project%20Images/Healthy%20Model%20Verification.png" width="85%" alt="Verification plots: PV curves, DC-link ripple, grid voltage and current, and temperatures" />
+  <a href="./1_Final_Project_GitHub_Repo/Project%20Images/Healthy%20Model%20Verification.png">
+    <img src="./1_Final_Project_GitHub_Repo/Project%20Images/Healthy%20Model%20Verification.png" width="85%" alt="Verification plots: PV curves, DC-link ripple, grid voltage and current, and temperatures" />
   </a>
 </p>
 
@@ -242,60 +242,43 @@
 <h2 align="center">📂 Project Files &amp; Model Access</h2>
 
 <p align="center">
-  Project images and model files are organized in the folders below.
-  The simulation and ML folder contains the complete workflow.
+  The project is organized into four numbered folders.
+  <b>Start with folder 1</b>, which contains the finished work.
 </p>
 
 <table align="center">
   <thead>
     <tr>
-      <th align="center">Folder / File</th>
-      <th align="center">Purpose</th>
-      <th align="center">Availability</th>
+      <th align="center">Folder</th>
+      <th align="center">Contents</th>
+      <th align="center">Use It To</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="center">
-        <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Project%20Images">
-          <b>Project Images</b>
-        </a>
-      </td>
-      <td align="center">
-        Simulation screenshots and project visuals.
-      </td>
-      <td align="center">
-        🟢 Available
-      </td>
+      <td align="center"><a href="./1_Final_Project_GitHub_Repo"><b>1_Final_Project_GitHub_Repo</b></a></td>
+      <td align="center">Final Simulink model, dataset, trained models, documents, and dashboard</td>
+      <td align="center">Run or demonstrate the project</td>
     </tr>
     <tr>
-      <td align="center">
-        <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Simulations%20and%20ML%20models">
-          <b>Simulations and ML models</b>
-        </a>
-      </td>
-      <td align="center">
-        Simulation files, dataset, ML models, documentation, and dashboard.
-      </td>
-      <td align="center">
-        🟢 Available
-      </td>
+      <td align="center"><a href="./2_Viva_and_Presentation"><b>2_Viva_and_Presentation</b></a></td>
+      <td align="center">Viva questions, slide decks, and an Excel copy of the dataset</td>
+      <td align="center">Prepare to present the project</td>
     </tr>
     <tr>
-      <td align="center">
-        <a href="./README.md"><b>README.md</b></a>
-      </td>
-      <td align="center">
-        Project overview, development stages, and documentation.
-      </td>
-      <td align="center">
-        🟢 Available
-      </td>
+      <td align="center"><a href="./3_Research_Papers"><b>3_Research_Papers</b></a></td>
+      <td align="center">List of the ten references behind the project</td>
+      <td align="center">Read the background research</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="./4_Earlier_Work"><b>4_Earlier_Work</b></a></td>
+      <td align="center">Experiments completed before the final version</td>
+      <td align="center">See how the project developed</td>
     </tr>
   </tbody>
 </table>
 
-<h3 align="center">🧩 Contents of the Models Folder</h3>
+<h3 align="center">🧩 Inside the Final Project</h3>
 
 <table align="center">
   <thead>
@@ -306,25 +289,64 @@
   </thead>
   <tbody>
     <tr>
-      <td align="center"><a href="./Simulations%20and%20ML%20models/matlab"><b>matlab</b></a></td>
+      <td align="center"><a href="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models/matlab"><b>matlab</b></a></td>
       <td align="center">Simulink model, parameters, ageing engine, verification, and dataset generator</td>
     </tr>
     <tr>
-      <td align="center"><a href="./Simulations%20and%20ML%20models/python"><b>python</b></a></td>
+      <td align="center"><a href="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models/python"><b>python</b></a></td>
       <td align="center">Executed notebook, <code>dataset.csv</code>, trained models, and result plots</td>
     </tr>
     <tr>
-      <td align="center"><a href="./Simulations%20and%20ML%20models/docs"><b>docs</b></a></td>
+      <td align="center"><a href="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models/docs"><b>docs</b></a></td>
       <td align="center">Design calculations and step-by-step run guide</td>
     </tr>
     <tr>
-      <td align="center"><a href="./Simulations%20and%20ML%20models/dashboard"><b>dashboard</b></a></td>
+      <td align="center"><a href="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models/dashboard"><b>dashboard</b></a></td>
       <td align="center">Interactive browser dashboard that can load <code>dataset.csv</code></td>
     </tr>
   </tbody>
 </table>
 
+<h3 align="center">🧪 Earlier Work</h3>
+
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Folder</th>
+      <th align="center">What Was Tried</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><a href="./4_Earlier_Work/A_NASA_IGBT_Study"><b>A_NASA_IGBT_Study</b></a></td>
+      <td align="center">IGBT monitoring and forecasting with NASA laboratory data</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="./4_Earlier_Work/B_Capacitor_Inverter"><b>B_Capacitor_Inverter</b></a></td>
+      <td align="center">Single-phase inverter with a degraded DC-link capacitor</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="./4_Earlier_Work/C_PV120_Batch"><b>C_PV120_Batch</b></a></td>
+      <td align="center">Planned set of 120 PV simulations, stopped after 27 runs</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="./4_Earlier_Work/D_Simulink_Prototypes"><b>D_Simulink_Prototypes</b></a></td>
+      <td align="center">Early Simulink models and demonstrations</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="./4_Earlier_Work/E_Downloaded_Reference_Models"><b>E_Downloaded_Reference_Models</b></a></td>
+      <td align="center">Example models made by other authors</td>
+    </tr>
+  </tbody>
+</table>
+
+<p align="center">
+  <sub>The final project does not depend on any of these earlier experiments.</sub>
+</p>
+
 <h3 align="center">▶️ How to Run</h3>
+
+All paths below are inside `1_Final_Project_GitHub_Repo/Simulations and ML models`.
 
 **MATLAB** (with Simulink and Simscape Electrical), from the `matlab` folder:
 
@@ -349,7 +371,7 @@ To use newly generated data, copy `dataset.csv` from `matlab` to `python`.
 It shows a six-inverter preview until a dataset is loaded.
 
 <p align="center">
-  <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Simulations%20and%20ML%20models">
+  <a href="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models">
     <img src="https://img.shields.io/badge/Open_Simulation_%26_ML_Folder-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Open the simulation and ML models folder" />
   </a>
 </p>
@@ -406,8 +428,8 @@ It shows a six-inverter preview until a dataset is loaded.
 </p>
 
 <p align="center">
-  <a href="./Simulations%20and%20ML%20models/python/plots/partC_feature_importance.png">
-    <img src="./Simulations%20and%20ML%20models/python/plots/partC_feature_importance.png" width="85%" alt="Random Forest feature importance, led by estimated ESR and capacitance" />
+  <a href="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models/python/plots/partC_feature_importance.png">
+    <img src="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models/python/plots/partC_feature_importance.png" width="85%" alt="Random Forest feature importance, led by estimated ESR and capacitance" />
   </a>
 </p>
 
@@ -555,8 +577,8 @@ It shows a six-inverter preview until a dataset is loaded.
 </table>
 
 <p align="center">
-  <a href="./Simulations%20and%20ML%20models/python/plots/partC_confusion_matrices.png">
-    <img src="./Simulations%20and%20ML%20models/python/plots/partC_confusion_matrices.png" width="100%" alt="Confusion matrices for Random Forest, SVM and MLP" />
+  <a href="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models/python/plots/partC_confusion_matrices.png">
+    <img src="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models/python/plots/partC_confusion_matrices.png" width="100%" alt="Confusion matrices for Random Forest, SVM and MLP" />
   </a>
 </p>
 
@@ -595,8 +617,8 @@ It shows a six-inverter preview until a dataset is loaded.
 </table>
 
 <p align="center">
-  <a href="./Simulations%20and%20ML%20models/python/plots/partD_rul_trajectories.png">
-    <img src="./Simulations%20and%20ML%20models/python/plots/partD_rul_trajectories.png" width="100%" alt="Predicted and true remaining useful life for three test inverters" />
+  <a href="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models/python/plots/partD_rul_trajectories.png">
+    <img src="./1_Final_Project_GitHub_Repo/Simulations%20and%20ML%20models/python/plots/partD_rul_trajectories.png" width="100%" alt="Predicted and true remaining useful life for three test inverters" />
   </a>
 </p>
 
