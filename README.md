@@ -1,5 +1,5 @@
 <!-- HEADER -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0F766E,100:FACC15&height=120&section=header" alt="Solar yellow and teal wave header" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:1D4ED8,100:F97316&height=120&section=header" alt="Blue and orange wave header" />
 
 <h1 align="center">☀️ Predictive Maintenance of Solar Inverter</h1>
 
@@ -10,21 +10,21 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2800&pause=1200&color=14B8A6&center=true&vCenter=true&width=850&height=60&lines=Simulate+healthy+and+faulty+inverter+operation.;Generate+data.+Train+models.+Evaluate+predictions.;From+simulation+to+hardware+and+IoT+monitoring." alt="Animated introduction to simulation, data generation, machine learning, and hardware validation" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2800&pause=1200&color=38BDF8&center=true&vCenter=true&width=850&height=60&lines=Simulate+healthy+and+faulty+inverter+operation.;Generate+data.+Train+models.+Evaluate+predictions.;From+simulation+to+hardware+and+IoT+monitoring." alt="Animated introduction to simulation, data generation, machine learning, and hardware validation" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PROJECT-Final_Year-0891B2?style=for-the-badge&labelColor=161B22" alt="Final-year project" />
+  <img src="https://img.shields.io/badge/PROJECT-Final_Year-6366F1?style=for-the-badge&labelColor=161B22" alt="Final-year project" />
   <img src="https://img.shields.io/badge/SIMULATION_%26_ML-Complete-10B981?style=for-the-badge&labelColor=161B22" alt="Simulation and machine learning complete" />
-  <img src="https://img.shields.io/badge/NEXT-Hardware_%26_IoT-14B8A6?style=for-the-badge&labelColor=161B22" alt="Hardware and IoT planned after simulation validation" />
+  <img src="https://img.shields.io/badge/NEXT-Hardware_%26_IoT-38BDF8?style=for-the-badge&labelColor=161B22" alt="Hardware and IoT planned after simulation validation" />
 </p>
 
 <p align="center">
   <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Simulations%20and%20ML%20models">
-    <img src="https://img.shields.io/badge/Simulation_%26_ML_Folder-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Browse the simulation and ML models folder" />
+    <img src="https://img.shields.io/badge/Simulation_%26_ML_Folder-1D4ED8?style=for-the-badge&logo=github&logoColor=white" alt="Browse the simulation and ML models folder" />
   </a>
   <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Project%20Images">
-    <img src="https://img.shields.io/badge/Project_Images-161B22?style=for-the-badge&logo=github&logoColor=FACC15" alt="Browse project images" />
+    <img src="https://img.shields.io/badge/Project_Images-161B22?style=for-the-badge&logo=github&logoColor=F97316" alt="Browse project images" />
   </a>
 </p>
 
@@ -105,7 +105,7 @@
     <td width="50%" align="center" valign="top">
       <h3>🔌 Phase 2 · Hardware &amp; IoT</h3>
       <p>
-        <img src="https://img.shields.io/badge/STATUS-PLANNED-0891B2?style=flat-square&labelColor=161B22" alt="Hardware and IoT are planned" />
+        <img src="https://img.shields.io/badge/STATUS-PLANNED-6366F1?style=flat-square&labelColor=161B22" alt="Hardware and IoT are planned" />
       </p>
       <p>
         Develop the hardware prototype after simulation validation.<br />
@@ -350,7 +350,7 @@ It shows a six-inverter preview until a dataset is loaded.
 
 <p align="center">
   <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Simulations%20and%20ML%20models">
-    <img src="https://img.shields.io/badge/Open_Simulation_%26_ML_Folder-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Open the simulation and ML models folder" />
+    <img src="https://img.shields.io/badge/Open_Simulation_%26_ML_Folder-1D4ED8?style=for-the-badge&logo=github&logoColor=white" alt="Open the simulation and ML models folder" />
   </a>
 </p>
 
@@ -840,7 +840,7 @@ flowchart TD
 
 <p align="center">
   <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/issues">
-    <img src="https://img.shields.io/badge/Share_an_Idea-0F766E?style=for-the-badge&logo=github&logoColor=white" alt="Share an idea through GitHub issues" />
+    <img src="https://img.shields.io/badge/Share_an_Idea-1D4ED8?style=for-the-badge&logo=github&logoColor=white" alt="Share an idea through GitHub issues" />
   </a>
 </p>
 
@@ -860,15 +860,39 @@ flowchart TD
 
 <p align="center">
   <a href="https://github.com/sdqxmd">
-    <img src="https://img.shields.io/badge/GitHub-161B22?style=for-the-badge&logo=github&logoColor=14B8A6" alt="Mohammad Sadique on GitHub" />
+    <img src="https://img.shields.io/badge/GitHub-161B22?style=for-the-badge&logo=github&logoColor=38BDF8" alt="Mohammad Sadique on GitHub" />
   </a>
   <a href="https://www.linkedin.com/in/mdsdq/">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="Mohammad Sadique on LinkedIn" />
   </a>
   <a href="mailto:mohdsadique6970942@gmail.com">
-    <img src="https://img.shields.io/badge/Email-0F766E?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Mohammad Sadique" />
+    <img src="https://img.shields.io/badge/Email-1D4ED8?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Mohammad Sadique" />
   </a>
 </p>
+
+---
+
+<!-- COPYRIGHT -->
+<a name="copyright"></a>
+<h2 align="center">📜 Copyright &amp; Use</h2>
+
+<p align="center">
+  <b>Copyright © 2026 Mohammad Sadique. All rights reserved.</b>
+</p>
+
+<p align="center">
+  This covers the original simulation model, code, dataset, and documentation in this repository.<br />
+  Please ask for permission before reusing them, and credit the author when referring to this work.
+</p>
+
+<p align="center">
+  <sub>
+    MATLAB, Simulink, Python libraries, and other third-party tools
+    belong to their respective owners.
+  </sub>
+</p>
+
+---
 
 <h3 align="center">⭐ Follow the Project as It Develops</h3>
 
@@ -879,7 +903,7 @@ flowchart TD
 
 <p align="center">
   <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML">
-    <img src="https://img.shields.io/badge/Star_This_Project-FACC15?style=for-the-badge&logo=github&logoColor=161B22" alt="Star this project on GitHub" />
+    <img src="https://img.shields.io/badge/Star_This_Project-F97316?style=for-the-badge&logo=github&logoColor=161B22" alt="Star this project on GitHub" />
   </a>
 </p>
 
@@ -888,4 +912,4 @@ flowchart TD
 </p>
 
 <!-- FOOTER -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0F766E,100:FACC15&height=90&section=footer" alt="Solar yellow and teal wave footer" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:1D4ED8,100:F97316&height=90&section=footer" alt="Blue and orange wave footer" />
