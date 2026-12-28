@@ -20,6 +20,9 @@
 </p>
 
 <p align="center">
+  <a href="https://sdqxmd.github.io/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/">
+    <img src="https://img.shields.io/badge/Open_Live_Dashboard-F97316?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open the live Solar Inverter Health Monitor dashboard" />
+  </a>
   <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Simulations%20and%20ML%20models">
     <img src="https://img.shields.io/badge/Simulation_%26_ML_Folder-1D4ED8?style=for-the-badge&logo=github&logoColor=white" alt="Browse the simulation and ML models folder" />
   </a>
@@ -345,8 +348,8 @@ jupyter notebook solar_inverter_pdm.ipynb
 The dataset is already included, so the notebook runs without MATLAB.
 To use newly generated data, copy `dataset.csv` from `matlab` to `python`.
 
-**Dashboard**: download `dashboard/index.html`, open it in a browser, and select **Upload dataset.csv**.
-It shows a six-inverter preview until a dataset is loaded.
+**Dashboard**: open the [live Solar Inverter Health Monitor](https://sdqxmd.github.io/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/) and select **Upload dataset.csv**.
+It shows six demo inverters until a dataset is loaded. To use it from your computer, download and open `dashboard/index.html`.
 
 <p align="center">
   <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Simulations%20and%20ML%20models">
@@ -887,6 +890,8 @@ flowchart TD
 
 <p align="center">
   <sub>
+    The interactive dashboard was made jointly with
+    <a href="https://github.com/abdisalman110">@abdisalman110</a>, who shares the rights to it.<br />
     MATLAB, Simulink, Python libraries, and other third-party tools
     belong to their respective owners.
   </sub>
