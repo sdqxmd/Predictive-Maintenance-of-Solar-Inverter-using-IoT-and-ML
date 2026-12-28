@@ -15,7 +15,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/PROJECT-Final_Year-0891B2?style=for-the-badge&labelColor=161B22" alt="Final-year project" />
-  <img src="https://img.shields.io/badge/STATUS-In_Progress-F59E0B?style=for-the-badge&labelColor=161B22" alt="Project in progress" />
+  <img src="https://img.shields.io/badge/SIMULATION_%26_ML-Complete-10B981?style=for-the-badge&labelColor=161B22" alt="Simulation and machine learning complete" />
   <img src="https://img.shields.io/badge/NEXT-Hardware_%26_IoT-14B8A6?style=for-the-badge&labelColor=161B22" alt="Hardware and IoT planned after simulation validation" />
 </p>
 
@@ -51,29 +51,29 @@
 <h2 align="center">🔍 Understanding Inverter Health Through Data</h2>
 
 <p align="center">
-  This ongoing final-year project explores
+  This final-year project develops
   <b>predictive maintenance for a solar inverter</b>
-  through MATLAB/Simulink modeling, simulation-generated datasets,
+  through MATLAB/Simulink modeling, a simulation-generated ageing dataset,
   machine learning, and a planned hardware implementation with IoT monitoring.
 </p>
 
 <p align="center">
-  The current work focuses on generating data from
-  <b>healthy and faulty inverter operation</b>
-  and using an expanding dataset to train and evaluate machine-learning models.
+  A 200 W grid-tied inverter is aged in simulation from
+  <b>healthy operation towards end of life</b>,
+  and the resulting dataset is used to train and evaluate machine-learning models.
 </p>
 
 <p align="center">
-  Fault studies include <b>DC-link capacitor degradation</b>
-  and <b>IGBT/MOSFET switching faults</b>.
-  Random Forest and LSTM approaches are being explored for fault analysis,
-  with remaining useful life estimation as a further research objective.
+  The study covers <b>DC-link capacitor degradation</b>
+  and <b>IGBT wear-out</b>.
+  An autoencoder detects anomalies, Random Forest classifies health state,
+  and LSTM/GRU networks estimate the capacitor's remaining useful life.
 </p>
 
 <p align="center">
   <b>
-    First, develop and validate the simulation and ML workflow.
-    Then, extend the approach to hardware measurements and IoT monitoring.
+    The simulation and ML workflow is complete.
+    Hardware measurements and IoT monitoring are the next phase.
   </b>
 </p>
 
@@ -87,13 +87,13 @@
     <td width="50%" align="center" valign="top">
       <h3>🖥️ Phase 1 · Simulation &amp; ML</h3>
       <p>
-        <img src="https://img.shields.io/badge/STATUS-ONGOING-F59E0B?style=flat-square&labelColor=161B22" alt="Simulation and machine learning are ongoing" />
+        <img src="https://img.shields.io/badge/STATUS-COMPLETE-10B981?style=flat-square&labelColor=161B22" alt="Simulation and machine learning are complete" />
       </p>
       <p>
-        Develop the inverter model.<br />
-        Generate healthy and faulty operating data.<br />
-        Expand and prepare the training dataset.<br />
-        Train models and evaluate fault analysis.
+        Inverter model built and verified.<br />
+        40 inverters aged in simulation.<br />
+        2,043-row labeled dataset generated.<br />
+        Models trained and tested on unseen inverters.
       </p>
       <p>
         <code>MATLAB</code>
@@ -130,18 +130,15 @@
 <h2 align="center">⚡ Inside the MATLAB/Simulink Model</h2>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/main/Project%20Images/Simulation%20Model%20Image.jpg">
-    <img
-      src="https://raw.githubusercontent.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/main/Project%20Images/Simulation%20Model%20Image.jpg"
-      width="100%"
-      alt="MATLAB Simulink solar inverter model showing a PV source, boost converter, DC link, PWM-controlled full bridge, output filter, load, and RMS and THD measurements"
-    />
+  <a href="./Project%20Images/Final%20Simulation%20Model.png">
+    <img src="./Project%20Images/Final%20Simulation%20Model.png" width="100%" alt="Final Simulink model: PV array, boost converter, DC-link capacitor, IGBT full bridge, LC filter and AC grid, with control and thermal subsystems" />
   </a>
 </p>
 
 <p align="center">
   <sub>
-    Current simulation model · Click the image to inspect the full diagram.
+    Final simulation model · Click the image to inspect the full diagram ·
+    <a href="./Project%20Images/Simulation%20Model%20Image.jpg">View the initial model</a>
   </sub>
 </p>
 
@@ -155,37 +152,87 @@
   <tbody>
     <tr>
       <td align="center"><b>☀️ PV Source</b></td>
-      <td align="center">Represents the solar source with irradiance and temperature inputs.</td>
+      <td align="center">200 W single-diode PV array with irradiance and temperature inputs.</td>
     </tr>
     <tr>
       <td align="center"><b>🔋 DC–DC Boost Stage</b></td>
-      <td align="center">Conditions the PV-side DC voltage before the inverter stage.</td>
+      <td align="center">20 kHz boost converter with Perturb &amp; Observe MPPT.</td>
     </tr>
     <tr>
       <td align="center"><b>⚡ DC Link</b></td>
-      <td align="center">Connects the converter and inverter stages through a DC energy buffer.</td>
+      <td align="center">48 V bus with a 6.8 mF capacitor and 45 mΩ ESR, both of which age.</td>
     </tr>
     <tr>
       <td align="center"><b>🔄 Full-Bridge Inverter</b></td>
-      <td align="center">Uses four controlled switches to produce an AC output from the DC supply.</td>
+      <td align="center">Four IGBTs whose on-state and thermal resistance age.</td>
     </tr>
     <tr>
       <td align="center"><b>〰️ PWM Generation</b></td>
-      <td align="center">Uses reference and carrier signals to generate inverter switching commands.</td>
+      <td align="center">10 kHz unipolar SPWM with PLL, DC-voltage, and current control loops.</td>
     </tr>
     <tr>
-      <td align="center"><b>🔌 Output Filter &amp; Load</b></td>
-      <td align="center">Includes an LC output filter and a resistive load.</td>
+      <td align="center"><b>🔌 Output Filter &amp; Grid</b></td>
+      <td align="center">Damped LC filter feeding a 24 V RMS, 50 Hz grid.</td>
     </tr>
     <tr>
       <td align="center"><b>📊 Measurements</b></td>
-      <td align="center">Includes voltage observation, RMS measurement, and THD monitoring.</td>
+      <td align="center">Voltages, currents, ripple, THD, and IGBT and capacitor temperatures.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 align="center">✅ Healthy Model Verification</h3>
+
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Check at 1000 W/m², 25 °C</th>
+      <th align="center">Result</th>
+      <th align="center">Target</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">MPPT tracking efficiency</td>
+      <td align="center"><b>98.81%</b></td>
+      <td align="center">&gt; 97%</td>
+    </tr>
+    <tr>
+      <td align="center">DC-link voltage</td>
+      <td align="center"><b>48.00 V</b></td>
+      <td align="center">48 V ± 2 V</td>
+    </tr>
+    <tr>
+      <td align="center">Grid current THD</td>
+      <td align="center"><b>3.00%</b></td>
+      <td align="center">&lt; 5%</td>
+    </tr>
+    <tr>
+      <td align="center">Electrical efficiency</td>
+      <td align="center"><b>92.94%</b></td>
+      <td align="center">&gt; 80%</td>
+    </tr>
+    <tr>
+      <td align="center">Estimated ESR</td>
+      <td align="center"><b>45.6 mΩ</b></td>
+      <td align="center">45.0 mΩ true value</td>
+    </tr>
+    <tr>
+      <td align="center">Estimated capacitance</td>
+      <td align="center"><b>6.83 mF</b></td>
+      <td align="center">6.80 mF true value</td>
     </tr>
   </tbody>
 </table>
 
 <p align="center">
-  <b>The model is being developed as the foundation for data generation and fault studies.</b>
+  <a href="./Project%20Images/Healthy%20Model%20Verification.png">
+    <img src="./Project%20Images/Healthy%20Model%20Verification.png" width="85%" alt="Verification plots: PV curves, DC-link ripple, grid voltage and current, and temperatures" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Produced by <code>sanity_test_pv_inverter.m</code> in MATLAB R2024b.</sub>
 </p>
 
 ---
@@ -196,7 +243,7 @@
 
 <p align="center">
   Project images and model files are organized in the folders below.
-  The simulation and ML folder is ready for upcoming model uploads.
+  The simulation and ML folder contains the complete workflow.
 </p>
 
 <table align="center">
@@ -218,7 +265,7 @@
         Simulation screenshots and project visuals.
       </td>
       <td align="center">
-        🟢 Simulation image available
+        🟢 Available
       </td>
     </tr>
     <tr>
@@ -228,10 +275,10 @@
         </a>
       </td>
       <td align="center">
-        Destination for simulation files, ML models, and supporting scripts.
+        Simulation files, dataset, ML models, documentation, and dashboard.
       </td>
       <td align="center">
-        🟡 Folder created · Model uploads pending
+        🟢 Available
       </td>
     </tr>
     <tr>
@@ -248,15 +295,58 @@
   </tbody>
 </table>
 
-<h3 align="center">🧩 Planned Contents of the Models Folder</h3>
+<h3 align="center">🧩 Contents of the Models Folder</h3>
 
-<p align="center">
-  MATLAB/Simulink model files<br />
-  Data-generation and preprocessing scripts<br />
-  ML training and evaluation code<br />
-  Saved models and associated preprocessing settings<br />
-  Dependencies, configuration details, and execution instructions
-</p>
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Folder</th>
+      <th align="center">Contents</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><a href="./Simulations%20and%20ML%20models/matlab"><b>matlab</b></a></td>
+      <td align="center">Simulink model, parameters, ageing engine, verification, and dataset generator</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="./Simulations%20and%20ML%20models/python"><b>python</b></a></td>
+      <td align="center">Executed notebook, <code>dataset.csv</code>, trained models, and result plots</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="./Simulations%20and%20ML%20models/docs"><b>docs</b></a></td>
+      <td align="center">Design calculations and step-by-step run guide</td>
+    </tr>
+    <tr>
+      <td align="center"><a href="./Simulations%20and%20ML%20models/dashboard"><b>dashboard</b></a></td>
+      <td align="center">Interactive browser dashboard that can load <code>dataset.csv</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 align="center">▶️ How to Run</h3>
+
+**MATLAB** (with Simulink and Simscape Electrical), from the `matlab` folder:
+
+```matlab
+params_pv_inverter
+sanity_test_pv_inverter        % verify the healthy model
+RUN_MODE = 'QUICK';            % use 'FULL' for all 40 inverters
+generate_dataset               % writes a new dataset.csv in this folder
+```
+
+**Python**, from the `python` folder:
+
+```bash
+pip install -r requirements.txt
+jupyter notebook solar_inverter_pdm.ipynb
+```
+
+The dataset is already included, so the notebook runs without MATLAB.
+To use newly generated data, copy `dataset.csv` from `matlab` to `python`.
+
+**Dashboard**: download `dashboard/index.html`, open it in a browser, and select **Upload dataset.csv**.
+It shows a six-inverter preview until a dataset is loaded.
 
 <p align="center">
   <a href="https://github.com/sdqxmd/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/tree/main/Simulations%20and%20ML%20models">
@@ -266,36 +356,37 @@
 
 <p align="center">
   <sub>
-    Model files and their setup instructions will be added as they are prepared for sharing.
+    Saved models were created with Python 3.14, scikit-learn 1.10, and PyTorch 2.16.
+    Re-run the notebook to rebuild them for other versions.
   </sub>
 </p>
 
 ---
 
 <!-- FAULT STUDIES -->
-<h2 align="center">🩺 What Is Being Investigated?</h2>
+<h2 align="center">🩺 What Was Investigated?</h2>
 
 <table align="center">
   <tr>
     <td width="33%" align="center" valign="top">
       <h3>🟢 Healthy Operation</h3>
       <p>
-        Establish reference behavior for the inverter
-        and characterize its signals under normal operating conditions.
+        Reference behavior across 400–1000 W/m² irradiance
+        and 15–45 °C ambient temperature.
       </p>
     </td>
     <td width="33%" align="center" valign="top">
       <h3>🟡 Capacitor Degradation</h3>
       <p>
-        Study how DC-link capacitor degradation
-        affects inverter signals and potential condition indicators.
+        Electrolyte ageing by the Arrhenius 10 °C rule.
+        End of life: capacitance down 20% or ESR doubled.
       </p>
     </td>
     <td width="33%" align="center" valign="top">
-      <h3>🔴 Switching Faults</h3>
+      <h3>🔴 IGBT Wear-Out</h3>
       <p>
-        Investigate IGBT/MOSFET switching faults
-        and their effects on inverter operation and output waveforms.
+        Bond-wire and solder fatigue by the Coffin–Manson law.
+        End of life: on-state voltage up 5% or thermal resistance up 20%.
       </p>
     </td>
   </tr>
@@ -305,6 +396,19 @@
   <b>Research question:</b>
   Which measurable changes help distinguish normal operating variation
   from developing faults?
+</p>
+
+<p align="center">
+  <b>Finding:</b>
+  estimated capacitance (−0.97), IGBT on-state voltage (+0.96), and estimated ESR (+0.96)
+  track ageing most consistently, by average Spearman correlation with operating hours
+  across the training inverters.
+</p>
+
+<p align="center">
+  <a href="./Simulations%20and%20ML%20models/python/plots/partC_feature_importance.png">
+    <img src="./Simulations%20and%20ML%20models/python/plots/partC_feature_importance.png" width="85%" alt="Random Forest feature importance, led by estimated ESR and capacitance" />
+  </a>
 </p>
 
 ---
@@ -318,58 +422,58 @@
 </p>
 
 <p align="center">
-  Data is being generated through MATLAB/Simulink runs
-  and used for machine-learning training.
-  The dataset is being expanded to support analysis across
-  multiple operating conditions and fault scenarios.
+  The dataset holds <b>2,043 snapshots from 40 simulated inverters</b>
+  and 26 columns: 15 measurable model inputs, 3 identifiers, and 8 ground-truth values.
+  Each snapshot runs the Simulink model at a random operating condition,
+  then the ageing engine advances the inverter by 850 equivalent hours.
 </p>
 
-<h3 align="center">Dataset Coverage Being Developed</h3>
+<h3 align="center">Dataset Coverage</h3>
 
 <table align="center">
   <thead>
     <tr>
       <th align="center">Category</th>
-      <th align="center">Intended Coverage</th>
+      <th align="center">Coverage</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td align="center"><b>Operating Conditions</b></td>
-      <td align="center">Variation in irradiance, temperature, and load conditions.</td>
+      <td align="center">Irradiance of 400–1000 W/m² and ambient temperature of 15–45 °C.</td>
     </tr>
     <tr>
       <td align="center"><b>System Condition</b></td>
-      <td align="center">Healthy operation, capacitor degradation, and switching-fault scenarios.</td>
+      <td align="center">Healthy (787), capacitor degraded (135), IGBT degraded (436), both degraded (685).</td>
     </tr>
     <tr>
       <td align="center"><b>Time-Series Signals</b></td>
-      <td align="center">Logged inverter signals for waveform and temporal analysis.</td>
+      <td align="center">Up to 55 snapshots per inverter, each summarizing five 50 Hz cycles.</td>
     </tr>
     <tr>
-      <td align="center"><b>Candidate Features</b></td>
-      <td align="center">RMS values, THD, ripple measures, and other signal statistics.</td>
+      <td align="center"><b>Features</b></td>
+      <td align="center">Ripple, estimated ESR and capacitance, on-state voltage, temperatures, THD, efficiency, and power.</td>
     </tr>
     <tr>
       <td align="center"><b>Labels &amp; Metadata</b></td>
-      <td align="center">Simulation run identifiers, operating settings, fault type, and fault parameters.</td>
+      <td align="center">Inverter ID, hours, true component values, damage, health state, and remaining life.</td>
     </tr>
   </tbody>
 </table>
 
 <h3 align="center">Data Preparation Workflow</h3>
 
-1. Define the operating conditions and fault scenario.
-2. Run the MATLAB/Simulink model.
-3. Log the selected signals and their timestamps.
-4. Associate each run with its scenario labels and parameters.
-5. Prepare signal features or time-series windows for model training.
-6. Keep independent runs available for validation and testing.
+1. Create an inverter with random manufacturing tolerances.
+2. Run the Simulink model at a random operating condition.
+3. Add sensor noise and extract the measurable features.
+4. Record the health label and true component values.
+5. Advance capacitor and IGBT damage, then repeat.
+6. Split the data by inverter: 28 for training, 6 for validation, 6 for testing.
 
 <p align="center">
   <b>
-    Dataset development focuses on varied operating scenarios,
-    meaningful labels, and traceable simulation runs.
+    No inverter appears in more than one split,
+    and true component values are never used as model inputs.
   </b>
 </p>
 
@@ -380,54 +484,165 @@
 <h2 align="center">🧠 From Inverter Signals to Machine Learning</h2>
 
 <p align="center">
-  Model training is ongoing using the simulation-generated dataset.
-  <b>Random Forest</b> and <b>LSTM</b> approaches are being explored
-  for different ways of learning from inverter behavior.
+  Every result below comes from the executed notebook
+  and is measured on <b>six inverters the models never saw</b>.
 </p>
+
+<h3 align="center">🚨 Anomaly Detection</h3>
 
 <table align="center">
   <thead>
     <tr>
-      <th align="center">Approach</th>
-      <th align="center">Input Representation</th>
-      <th align="center">Research Focus</th>
+      <th align="center">Method</th>
+      <th align="center">False-Alarm Rate</th>
+      <th align="center">Inverters Detected</th>
+      <th align="center">Average Lead Time</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="center"><b>🌳 Random Forest</b></td>
-      <td align="center">Extracted signal features and operating-condition information.</td>
-      <td align="center">Fault classification and investigation of useful condition indicators.</td>
+      <td align="center"><b>Autoencoder</b></td>
+      <td align="center">1.87%</td>
+      <td align="center">6 / 6</td>
+      <td align="center">16,292 h</td>
     </tr>
     <tr>
-      <td align="center"><b>🔁 LSTM</b></td>
-      <td align="center">Ordered sequences of inverter measurements or condition indicators.</td>
-      <td align="center">Temporal fault analysis and exploration of degradation trends.</td>
+      <td align="center">Isolation Forest</td>
+      <td align="center">1.87%</td>
+      <td align="center">6 / 6</td>
+      <td align="center">12,750 h</td>
+    </tr>
+    <tr>
+      <td align="center">One-Class SVM</td>
+      <td align="center">4.67%</td>
+      <td align="center">5 / 6</td>
+      <td align="center">9,010 h</td>
     </tr>
   </tbody>
 </table>
 
-<h3 align="center">📏 Evaluation Plan</h3>
+<h3 align="center">🌳 Health-State Classification</h3>
 
-- Split data by independent simulation runs before creating overlapping windows.
-- Fit preprocessing steps using the training data.
-- Evaluate fault classification with precision, recall, F1-score, and a confusion matrix.
-- Test performance on operating conditions reserved for evaluation.
-- Assess transfer to measured hardware data during the hardware phase.
-
-<h3 align="center">⏳ Remaining Useful Life Exploration</h3>
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Model</th>
+      <th align="center">Test Accuracy</th>
+      <th align="center">Test F1 (macro)</th>
+      <th align="center">Cross-Validation F1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><b>Random Forest</b></td>
+      <td align="center">75.2%</td>
+      <td align="center">0.701</td>
+      <td align="center">0.606</td>
+    </tr>
+    <tr>
+      <td align="center">SVM (RBF)</td>
+      <td align="center">56.5%</td>
+      <td align="center">0.538</td>
+      <td align="center">0.452</td>
+    </tr>
+    <tr>
+      <td align="center">MLP</td>
+      <td align="center">68.0%</td>
+      <td align="center">0.452</td>
+      <td align="center">0.455</td>
+    </tr>
+  </tbody>
+</table>
 
 <p align="center">
-  <b>Remaining useful life (RUL) estimation is an exploratory objective.</b>
-  It requires suitable degradation histories or lifetime data,
-  together with an appropriate definition of failure.
-  Healthy/faulty labels alone do not establish the time remaining before failure.
+  <a href="./Simulations%20and%20ML%20models/python/plots/partC_confusion_matrices.png">
+    <img src="./Simulations%20and%20ML%20models/python/plots/partC_confusion_matrices.png" width="100%" alt="Confusion matrices for Random Forest, SVM and MLP" />
+  </a>
 </p>
 
+<h3 align="center">⏳ Remaining Useful Life of the Capacitor</h3>
+
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Model</th>
+      <th align="center">RMSE</th>
+      <th align="center">MAE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><b>LSTM</b></td>
+      <td align="center">3,725 h</td>
+      <td align="center">3,157 h</td>
+    </tr>
+    <tr>
+      <td align="center">GRU</td>
+      <td align="center">3,880 h</td>
+      <td align="center">3,311 h</td>
+    </tr>
+    <tr>
+      <td align="center">Random Forest</td>
+      <td align="center">4,497 h</td>
+      <td align="center">3,656 h</td>
+    </tr>
+    <tr>
+      <td align="center">Health-index extrapolation</td>
+      <td align="center">23,205 h</td>
+      <td align="center">19,085 h</td>
+    </tr>
+  </tbody>
+</table>
+
 <p align="center">
-  Dataset statistics, model configurations, and validated performance results
-  will be documented as experiments are completed.
+  <a href="./Simulations%20and%20ML%20models/python/plots/partD_rul_trajectories.png">
+    <img src="./Simulations%20and%20ML%20models/python/plots/partD_rul_trajectories.png" width="100%" alt="Predicted and true remaining useful life for three test inverters" />
+  </a>
 </p>
+
+<h3 align="center">💰 Maintenance Policy Comparison</h3>
+
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Policy</th>
+      <th align="center">Unplanned Failures</th>
+      <th align="center">Cost per 10,000 h</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><b>Fixed interval (40,800 h)</b></td>
+      <td align="center">2 / 6</td>
+      <td align="center">₹838</td>
+    </tr>
+    <tr>
+      <td align="center">Predictive (LSTM)</td>
+      <td align="center">4 / 6</td>
+      <td align="center">₹1,136</td>
+    </tr>
+    <tr>
+      <td align="center">Run to failure</td>
+      <td align="center">6 / 6</td>
+      <td align="center">₹1,546</td>
+    </tr>
+  </tbody>
+</table>
+
+<p align="center">
+  Predictive maintenance cost 27% less than running to failure,
+  but <b>fixed-interval replacement was cheaper</b> in this test.
+  For four of the six inverters, the LSTM never predicted less than the 2,500 h alert threshold.
+  Costs are assumed: ₹1,500 planned and ₹6,500 unplanned.
+</p>
+
+<h3 align="center">📏 Limitations</h3>
+
+- All data is simulated, with accelerated ageing constants. No hardware data has been used.
+- **20 of the 40 inverters reached the 55-snapshot limit before capacitor end of life.** Their remaining life is labeled as zero at the last snapshot, so it is understated. This affects the remaining-life, lead-time, and cost results.
+- Because many inverters share that cut-off, simply assuming a 45,900 h life gives a lower MAE (2,978 h) than the LSTM. The remaining-life results are therefore preliminary.
+- **IGBT damage has no upper limit in the ageing model.** As a result, 167 rows from 11 inverters contain physically impossible IGBT voltages or temperatures. They distort feature scaling and hide the IGBT voltage signal from the models. In a separate check without those rows, Random Forest accuracy on the remaining test rows rose from 73% to 86%.
+- Six test inverters is a small sample, so results may change with a different split.
 
 ---
 
@@ -437,7 +652,7 @@
 ```mermaid
 flowchart TD
     A["MATLAB / Simulink model"] --> B["Healthy operating runs"]
-    A --> C["Fault scenarios"]
+    A --> C["Ageing scenarios"]
 
     B --> D["Labeled simulation dataset"]
     C --> D
@@ -464,7 +679,7 @@ flowchart TD
 <h2 align="center">📡 Next Phase: Hardware &amp; IoT</h2>
 
 <p align="center">
-  Hardware implementation is planned after simulation validation.
+  With the simulation and ML workflow complete, hardware implementation comes next.
   This phase will extend the study to physical measurements
   and investigate how the developed models perform on measured data.
 </p>
@@ -524,23 +739,27 @@ flowchart TD
   <tbody>
     <tr>
       <td align="center"><b>MATLAB</b></td>
-      <td align="center">Data generation support, processing, analysis, and visualization.</td>
+      <td align="center">Ageing engine, feature extraction, and dataset generation.</td>
     </tr>
     <tr>
       <td align="center"><b>Simulink</b></td>
-      <td align="center">Inverter modeling, simulation, and investigation of fault scenarios.</td>
+      <td align="center">Inverter power stage, control, and electro-thermal modeling.</td>
     </tr>
     <tr>
       <td align="center"><b>Signal Analysis</b></td>
-      <td align="center">Waveform inspection and development of condition indicators.</td>
+      <td align="center">100 Hz FFT estimation of ESR and capacitance, plus THD.</td>
     </tr>
     <tr>
       <td align="center"><b>Random Forest</b></td>
-      <td align="center">Feature-based fault-analysis approach under exploration.</td>
+      <td align="center">Health-state classification and a remaining-life baseline.</td>
     </tr>
     <tr>
       <td align="center"><b>LSTM</b></td>
-      <td align="center">Sequence-based analysis approach under exploration.</td>
+      <td align="center">Remaining-life estimation from six-snapshot windows.</td>
+    </tr>
+    <tr>
+      <td align="center"><b>Python</b></td>
+      <td align="center">Model training and evaluation with scikit-learn and PyTorch.</td>
     </tr>
     <tr>
       <td align="center"><b>Hardware &amp; IoT</b></td>
@@ -558,22 +777,22 @@ flowchart TD
 - [x] Develop an initial MATLAB/Simulink solar inverter model.
 - [x] Add the simulation model image to the repository.
 - [x] Create a dedicated simulation and ML models folder.
-- [ ] Upload simulation models and supporting scripts.
-- [ ] Complete validation across selected operating conditions.
-- [ ] Expand and document the healthy and faulty simulation dataset.
-- [ ] Complete ML training experiments and model comparisons.
-- [ ] Upload ML code, saved models, and execution instructions.
-- [ ] Evaluate models using independent simulation runs.
-- [ ] Investigate RUL estimation using suitable degradation or lifetime data.
+- [x] Upload simulation models and supporting scripts.
+- [x] Verify the healthy model at standard test conditions.
+- [x] Expand and document the healthy and degraded simulation dataset.
+- [x] Complete ML training experiments and model comparisons.
+- [x] Upload ML code, saved models, and execution instructions.
+- [x] Evaluate models using independent simulation runs.
+- [x] Investigate RUL estimation using simulated degradation data.
+- [ ] Limit IGBT damage, simulate every capacitor to end of life, then retrain.
 - [ ] Develop the hardware prototype.
 - [ ] Integrate IoT data logging and monitoring.
 - [ ] Evaluate and refine models using hardware measurements.
-- [ ] Publish results and reproducibility details.
+- [x] Publish results and reproducibility details.
 
 <p align="center">
   <b>Current focus:</b>
-  simulation development, MATLAB-generated data,
-  dataset preparation, and machine-learning training.
+  improving the remaining-life data and preparing for hardware and IoT.
 </p>
 
 ---
