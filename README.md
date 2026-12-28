@@ -29,8 +29,6 @@
 </p>
 
 <p align="center">
-  <a href="#live-dashboard"><b>Live Dashboard</b></a>
-  &nbsp;•&nbsp;
   <a href="#overview">Overview</a>
   &nbsp;•&nbsp;
   <a href="#simulation">Simulation</a>
@@ -41,36 +39,11 @@
   &nbsp;•&nbsp;
   <a href="#machine-learning">Machine Learning</a>
   &nbsp;•&nbsp;
+  <a href="#live-dashboard"><b>Live Dashboard</b></a>
+  &nbsp;•&nbsp;
   <a href="#hardware-iot">Hardware &amp; IoT</a>
   &nbsp;•&nbsp;
   <a href="#roadmap">Roadmap</a>
-</p>
-
----
-
-<!-- LIVE DASHBOARD -->
-<a name="live-dashboard"></a>
-<h2 align="center">🖥️ Try the Live Dashboard</h2>
-
-<p align="center">
-  <b>Solar Inverter Health Monitor</b> runs in your browser, with nothing to install.
-</p>
-
-<p align="center">
-  <a href="https://sdqxmd.github.io/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/">
-    <img src="./Project%20Images/Live%20Dashboard.png" width="90%" alt="Solar Inverter Health Monitor dashboard with ageing controls, health state, and DC-link and grid waveforms" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://sdqxmd.github.io/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/">
-    <img src="https://img.shields.io/badge/▶_OPEN_LIVE_DASHBOARD-F97316?style=for-the-badge" height="42" alt="Open the live dashboard" />
-  </a>
-</p>
-
-<p align="center">
-  Age the capacitor and IGBTs, explore the inverter dataset, and compare maintenance costs.<br />
-  <sub>Interactive demonstration based on simulation formulas. It is not connected to a physical inverter.</sub>
 </p>
 
 ---
@@ -665,7 +638,37 @@ It shows six demo inverters until a dataset is loaded. To use it from your compu
   Costs are assumed: ₹1,500 planned and ₹6,500 unplanned.
 </p>
 
-<h3 align="center">📏 Limitations</h3>
+---
+
+<!-- LIVE DASHBOARD -->
+<a name="live-dashboard"></a>
+<h2 align="center">🖥️ Try the Live Dashboard</h2>
+
+<p align="center">
+  <b>Solar Inverter Health Monitor</b> runs in your browser, with nothing to install.
+</p>
+
+<p align="center">
+  <a href="https://sdqxmd.github.io/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/">
+    <img src="./Project%20Images/Live%20Dashboard.png" width="90%" alt="Solar Inverter Health Monitor dashboard with ageing controls, health state, and DC-link and grid waveforms" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://sdqxmd.github.io/Predictive-Maintenance-of-Solar-Inverter-using-IoT-and-ML/">
+    <img src="https://img.shields.io/badge/▶_OPEN_LIVE_DASHBOARD-F97316?style=for-the-badge" height="42" alt="Open the live dashboard" />
+  </a>
+</p>
+
+<p align="center">
+  Age the capacitor and IGBTs, explore the inverter dataset, and compare maintenance costs.<br />
+  <sub>Interactive demonstration based on simulation formulas. It is not connected to a physical inverter.</sub>
+</p>
+
+---
+
+<!-- LIMITATIONS -->
+<h2 align="center">📏 Limitations</h2>
 
 - All data is simulated, with accelerated ageing constants. No hardware data has been used.
 - **20 of the 40 inverters reached the 55-snapshot limit before capacitor end of life.** Their remaining life is labeled as zero at the last snapshot, so it is understated. This affects the remaining-life, lead-time, and cost results.
